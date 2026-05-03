@@ -1,0 +1,85 @@
+{% extends "base.html" %}
+{% block page_title %}Diary{% endblock %}
+{% block page_sub %}Express your thoughts, understand your emotions{% endblock %}
+
+{% block content %}
+<div class="diary-layout">
+  <!-- Write Panel -->
+  <div class="glass-card diary-card">
+    <div class="card-header">
+      <h3 class="card-title">✍️ Today's Entry</h3>
+      <span class="char-counter"><span id="char-count">0</span> / 1000</span>
+    </div>
+
+    <div class="textarea-wrap">
+      <textarea
+        id="diary-text"
+        class="diary-textarea"
+        placeholder="How are you feeling today? Write freely — this is your safe space..."
+        maxlength="1000"
+        oninput="updateCharCount(this)"
+      ></textarea>
+      <div class="textarea-overlay" id="textarea-overlay"></div>
+    </div>
+
+    <div class="diary-actions">
+      <button class="btn btn-primary" onclick="analyzeDiary()" id="analyze-btn">
+        <span class="btn-icon">✨</span>Analyze Mood
+      </button>
+      <button class="btn btn-ghost" onclick="clearDiary()">Clear</button>
+    </div>
+
+    <!-- Loading State -->
+    <div class="loading-state hidden" id="diary-loading">
+      <div class="loading-dots">
+        <span></span><span></span><span></span>
+      </div>
+      <p>Analyzing your mood...</p>
+    </div>
+  </div>
+
+  <!-- Result Panel -->
+  <div class="glass-card result-card hidden" id="result-panel">
+    <div class="card-header">
+      <h3 class="card-title">🎯 Mood Analysis</h3>
+    </div>
+
+    <div class="result-display">
+      <div class="result-emoji" id="result-emoji">😊</div>
+      <div class="result-mood" id="result-mood">Happy</div>
+      <div class="result-message" id="result-message"></div>
+    </div>
+
+    <!-- Confidence Meter -->
+    <div class="confidence-section">
+      <div class="conf-label">Confidence Score</div>
+      <div class="conf-meter-track">
+        <div class="conf-meter-fill" id="conf-meter" style="width: 0%"></div>
+      </div>
+      <div class="conf-value" id="conf-value">0%</div>
+    </div>
+
+    <!-- Mood Breakdown -->
+    <div class="mood-tags" id="mood-tags"></div>
+  </div>
+
+  <!-- Tips Panel -->
+  <div class="glass-card tips-card" id="tips-panel">
+    <div class="card-header">
+      <h3 class="card-title">💡 Quick Wellness Tips</h3>
+    </div>
+    <div class="tips-list" id="tips-list">
+      <div class="tip-item">🧘 Take 5 deep breaths before you start writing</div>
+      <div class="tip-item">🌿 Writing helps process emotions — be honest</div>
+      <div class="tip-item">📖 Review past entries to spot patterns</div>
+      <div class="tip-item">☀️ Morning journaling sets a positive tone</div>
+    </div>
+  </div>
+</div>
+
+<div class="toast" id="toast"></div>
+{% endblock %}
+
+{% block scripts %}
+<script src="/static/js/diary.js"></script>
+{% endblock %}

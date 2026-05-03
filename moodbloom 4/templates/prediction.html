@@ -1,0 +1,106 @@
+{% extends "base.html" %}
+{% block page_title %}Predictions{% endblock %}
+{% block page_sub %}AI-powered future mood forecasting{% endblock %}
+
+{% block content %}
+<div class="prediction-layout">
+  <!-- Future Mood Card -->
+  <div class="glass-card prediction-card">
+    <div class="card-header">
+      <h3 class="card-title">🔮 Tomorrow's Mood Forecast</h3>
+    </div>
+    <div class="prediction-loading" id="pred-loading">
+      <div class="ai-spinner"></div>
+      <p>Neural network analyzing your patterns...</p>
+    </div>
+    <div class="prediction-result hidden" id="pred-result">
+      <div class="pred-emoji" id="pred-emoji">🔮</div>
+      <div class="pred-mood" id="pred-mood">Loading...</div>
+      <div class="conf-meter-wrap">
+        <div class="conf-track">
+          <div class="conf-fill" id="pred-conf-fill" style="width: 0%"></div>
+        </div>
+        <div class="conf-pct" id="pred-conf-pct">0%</div>
+      </div>
+      <div class="pred-message" id="pred-message"></div>
+      <div class="based-on" id="based-on"></div>
+    </div>
+    <button class="btn btn-primary" onclick="loadPrediction()" style="margin-top:1rem">
+      🔄 Refresh Prediction
+    </button>
+  </div>
+
+  <!-- How It Works -->
+  <div class="glass-card how-card">
+    <div class="card-header">
+      <h3 class="card-title">🧠 How It Works</h3>
+    </div>
+    <div class="steps-list">
+      <div class="step-item">
+        <div class="step-num">1</div>
+        <div class="step-text">Your last 3 mood entries are collected</div>
+      </div>
+      <div class="step-item">
+        <div class="step-num">2</div>
+        <div class="step-text">MLPClassifier neural network analyzes patterns</div>
+      </div>
+      <div class="step-item">
+        <div class="step-num">3</div>
+        <div class="step-text">Mood trend, variance & transitions are computed</div>
+      </div>
+      <div class="step-item">
+        <div class="step-num">4</div>
+        <div class="step-text">Tomorrow's mood is predicted with confidence %</div>
+      </div>
+    </div>
+    <div class="model-badge">
+      <span class="badge-icon">🤖</span>
+      <span>MLPClassifier (scikit-learn)</span>
+      <span class="badge-sub">No TensorFlow · 100% Python</span>
+    </div>
+  </div>
+
+  <!-- Recent Pattern -->
+  <div class="glass-card pattern-card">
+    <div class="card-header">
+      <h3 class="card-title">📊 Recent Pattern</h3>
+    </div>
+    <div class="pattern-timeline" id="pattern-timeline">
+      <div class="timeline-item">
+        <div class="tl-label">3 days ago</div>
+        <div class="tl-mood" id="tl-3">?</div>
+      </div>
+      <div class="timeline-arrow">→</div>
+      <div class="timeline-item">
+        <div class="tl-label">2 days ago</div>
+        <div class="tl-mood" id="tl-2">?</div>
+      </div>
+      <div class="timeline-arrow">→</div>
+      <div class="timeline-item">
+        <div class="tl-label">Yesterday</div>
+        <div class="tl-mood" id="tl-1">?</div>
+      </div>
+      <div class="timeline-arrow">→</div>
+      <div class="timeline-item tomorrow">
+        <div class="tl-label">Tomorrow</div>
+        <div class="tl-mood" id="tl-pred">🔮</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Advice Panel -->
+  <div class="glass-card advice-card" id="advice-card">
+    <div class="card-header">
+      <h3 class="card-title">💡 Proactive Advice</h3>
+    </div>
+    <div id="advice-content">
+      <p class="advice-text">Based on your forecast, here are things to consider for tomorrow:</p>
+      <div class="advice-list" id="advice-list"></div>
+    </div>
+  </div>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script src="/static/js/prediction.js"></script>
+{% endblock %}

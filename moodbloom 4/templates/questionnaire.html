@@ -1,0 +1,154 @@
+{% extends "base.html" %}
+{% block page_title %}Daily Check-in{% endblock %}
+{% block page_sub %}Answer a few questions for personalized guidance{% endblock %}
+
+{% block content %}
+<div class="questionnaire-layout">
+  <!-- Form Card -->
+  <div class="glass-card q-form-card" id="q-form">
+    <div class="card-header">
+      <h3 class="card-title">📋 How's your day going?</h3>
+      <span class="step-indicator">Step <span id="current-step">1</span> of 5</span>
+    </div>
+
+    <!-- Progress Bar -->
+    <div class="progress-track">
+      <div class="progress-fill" id="progress-fill" style="width: 20%"></div>
+    </div>
+
+    <!-- Questions -->
+    <div class="question-container">
+
+      <!-- Q1: Sleep -->
+      <div class="question active" id="q1">
+        <div class="q-icon">🛌</div>
+        <div class="q-text">How many hours did you sleep last night?</div>
+        <div class="slider-wrap">
+          <input type="range" id="sleep-slider" class="mood-slider" min="2" max="12" step="0.5" value="7"
+                 oninput="updateSlider('sleep', this.value)">
+          <div class="slider-labels">
+            <span>2h</span><span>6h</span><span>8h</span><span>12h</span>
+          </div>
+        </div>
+        <div class="slider-value"><span id="sleep-val">7</span> hours</div>
+      </div>
+
+      <!-- Q2: Stress -->
+      <div class="question hidden" id="q2">
+        <div class="q-icon">😤</div>
+        <div class="q-text">What's your current stress level?</div>
+        <div class="stress-grid">
+          <button class="stress-btn" data-val="1" onclick="selectStress(1)">1<br><small>None</small></button>
+          <button class="stress-btn" data-val="2" onclick="selectStress(2)">2</button>
+          <button class="stress-btn" data-val="3" onclick="selectStress(3)">3</button>
+          <button class="stress-btn" data-val="4" onclick="selectStress(4)">4</button>
+          <button class="stress-btn" data-val="5" onclick="selectStress(5)">5<br><small>Mid</small></button>
+          <button class="stress-btn" data-val="6" onclick="selectStress(6)">6</button>
+          <button class="stress-btn" data-val="7" onclick="selectStress(7)">7</button>
+          <button class="stress-btn" data-val="8" onclick="selectStress(8)">8</button>
+          <button class="stress-btn" data-val="9" onclick="selectStress(9)">9</button>
+          <button class="stress-btn" data-val="10" onclick="selectStress(10)">10<br><small>Max</small></button>
+        </div>
+        <div class="slider-value">Stress: <span id="stress-val">5</span>/10</div>
+      </div>
+
+      <!-- Q3: Activity -->
+      <div class="question hidden" id="q3">
+        <div class="q-icon">🏃</div>
+        <div class="q-text">How physically active were you today?</div>
+        <div class="option-cards">
+          <div class="opt-card" onclick="selectOption('activity', 0, this)">
+            <span class="opt-icon">🛋️</span><span>Sedentary</span>
+          </div>
+          <div class="opt-card" onclick="selectOption('activity', 1, this)">
+            <span class="opt-icon">🚶</span><span>Light Walk</span>
+          </div>
+          <div class="opt-card" onclick="selectOption('activity', 2, this)">
+            <span class="opt-icon">🤸</span><span>Moderate</span>
+          </div>
+          <div class="opt-card" onclick="selectOption('activity', 3, this)">
+            <span class="opt-icon">🏋️</span><span>Active</span>
+          </div>
+          <div class="opt-card" onclick="selectOption('activity', 4, this)">
+            <span class="opt-icon">🔥</span><span>Very Active</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Q4: Social -->
+      <div class="question hidden" id="q4">
+        <div class="q-icon">👥</div>
+        <div class="q-text">How much did you interact socially today?</div>
+        <div class="option-cards">
+          <div class="opt-card" onclick="selectOption('social', 0, this)">
+            <span class="opt-icon">🏠</span><span>Isolated</span>
+          </div>
+          <div class="opt-card" onclick="selectOption('social', 1, this)">
+            <span class="opt-icon">💬</span><span>A little</span>
+          </div>
+          <div class="opt-card" onclick="selectOption('social', 2, this)">
+            <span class="opt-icon">🤝</span><span>Some</span>
+          </div>
+          <div class="opt-card" onclick="selectOption('social', 3, this)">
+            <span class="opt-icon">👫</span><span>Good amount</span>
+          </div>
+          <div class="opt-card" onclick="selectOption('social', 4, this)">
+            <span class="opt-icon">🎉</span><span>Very Social</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Q5: Mood Rating -->
+      <div class="question hidden" id="q5">
+        <div class="q-icon">💭</div>
+        <div class="q-text">Overall, how would you rate your mood today?</div>
+        <div class="mood-rating-row">
+          <button class="mood-rate-btn" onclick="selectMoodScore(1)">😢<br><small>Awful</small></button>
+          <button class="mood-rate-btn" onclick="selectMoodScore(2)">😔<br><small>Bad</small></button>
+          <button class="mood-rate-btn" onclick="selectMoodScore(3)">😐<br><small>Okay</small></button>
+          <button class="mood-rate-btn" onclick="selectMoodScore(4)">😊<br><small>Good</small></button>
+          <button class="mood-rate-btn" onclick="selectMoodScore(5)">🤩<br><small>Great</small></button>
+        </div>
+        <div class="slider-value">Rating: <span id="mood-score-val">3</span>/5</div>
+      </div>
+
+    </div><!-- /question-container -->
+
+    <!-- Navigation -->
+    <div class="q-nav">
+      <button class="btn btn-ghost" id="prev-btn" onclick="prevQuestion()" style="display:none">← Back</button>
+      <button class="btn btn-primary" id="next-btn" onclick="nextQuestion()">Next →</button>
+      <button class="btn btn-primary hidden" id="submit-btn" onclick="submitQuestionnaire()">
+        <span class="btn-icon">✨</span>Get My Insights
+      </button>
+    </div>
+  </div>
+
+  <!-- Results -->
+  <div class="glass-card q-result-card hidden" id="q-results">
+    <div class="card-header">
+      <h3 class="card-title">🎯 Your Personalized Insights</h3>
+    </div>
+
+    <div class="cluster-display">
+      <div class="cluster-emoji" id="cluster-emoji">⚖️</div>
+      <div class="cluster-label" id="cluster-label">Balanced Soul</div>
+      <div class="cluster-advice" id="cluster-advice"></div>
+    </div>
+
+    <div class="suggestion-section">
+      <h4 class="section-title">💡 Recommended Focus</h4>
+      <div class="suggestion-label-badge" id="suggestion-label"></div>
+      <div class="tips-grid" id="q-tips-grid"></div>
+    </div>
+
+    <button class="btn btn-outline" onclick="resetQuestionnaire()">Take Again →</button>
+  </div>
+</div>
+
+<div class="toast" id="toast"></div>
+{% endblock %}
+
+{% block scripts %}
+<script src="/static/js/questionnaire.js"></script>
+{% endblock %}

@@ -1,0 +1,110 @@
+{% extends "base.html" %}
+{% block page_title %}Dashboard{% endblock %}
+{% block page_sub %}Your mental wellness at a glance{% endblock %}
+
+{% block content %}
+<!-- Today's Mood Card -->
+<div class="dashboard-grid">
+  <div class="glass-card mood-card" id="today-mood-card">
+    <div class="card-label">Today's Mood</div>
+    <div class="mood-display">
+      <div class="mood-emoji" id="dashboard-emoji">🌸</div>
+      <div>
+        <div class="mood-name" id="dashboard-mood">Not logged yet</div>
+        <div class="confidence-bar-wrap">
+          <div class="confidence-bar" id="dashboard-conf-bar" style="width:0%"></div>
+        </div>
+        <div class="confidence-text" id="dashboard-conf-text">Log your mood to begin</div>
+      </div>
+    </div>
+    <div class="card-actions">
+      <a href="/diary" class="btn btn-primary">Write in Diary</a>
+      <a href="/questionnaire" class="btn btn-outline">Quick Check-in</a>
+    </div>
+  </div>
+
+  <!-- Stats Row -->
+  <div class="glass-card stat-card">
+    <div class="stat-icon">📅</div>
+    <div class="stat-value" id="stat-logs">—</div>
+    <div class="stat-label">Entries Logged</div>
+  </div>
+
+  <div class="glass-card stat-card">
+    <div class="stat-icon">😊</div>
+    <div class="stat-value" id="stat-top-mood">—</div>
+    <div class="stat-label">Most Common Mood</div>
+  </div>
+
+  <div class="glass-card stat-card">
+    <div class="stat-icon">🔥</div>
+    <div class="stat-value" id="stat-streak">0</div>
+    <div class="stat-label">Day Streak</div>
+  </div>
+
+  <!-- Mood Over Time Chart -->
+  <div class="glass-card chart-card wide">
+    <div class="card-header">
+      <h3 class="card-title">Mood Timeline</h3>
+      <span class="card-badge">Last 30 days</span>
+    </div>
+    <div class="chart-wrap">
+      <canvas id="moodLineChart"></canvas>
+    </div>
+  </div>
+
+  <!-- Mood Distribution Pie -->
+  <div class="glass-card chart-card">
+    <div class="card-header">
+      <h3 class="card-title">Mood Distribution</h3>
+    </div>
+    <div class="chart-wrap pie-wrap">
+      <canvas id="moodPieChart"></canvas>
+    </div>
+  </div>
+
+  <!-- Stress vs Mood Bar -->
+  <div class="glass-card chart-card">
+    <div class="card-header">
+      <h3 class="card-title">Stress Levels</h3>
+    </div>
+    <div class="chart-wrap">
+      <canvas id="stressBarChart"></canvas>
+    </div>
+  </div>
+
+  <!-- Quick Actions -->
+  <div class="glass-card quick-actions-card wide">
+    <h3 class="card-title">Quick Actions</h3>
+    <div class="action-grid">
+      <a href="/diary" class="action-btn">
+        <span class="action-icon">📝</span>
+        <span>Write Diary Entry</span>
+      </a>
+      <a href="/questionnaire" class="action-btn">
+        <span class="action-icon">📋</span>
+        <span>Daily Check-in</span>
+      </a>
+      <a href="/analytics" class="action-btn">
+        <span class="action-icon">📊</span>
+        <span>View Analytics</span>
+      </a>
+      <a href="/prediction" class="action-btn">
+        <span class="action-icon">🔮</span>
+        <span>Future Forecast</span>
+      </a>
+      <button class="action-btn" onclick="seedDemo()">
+        <span class="action-icon">🌱</span>
+        <span>Load Demo Data</span>
+      </button>
+    </div>
+  </div>
+</div>
+
+<!-- Toast -->
+<div class="toast" id="toast"></div>
+{% endblock %}
+
+{% block scripts %}
+<script src="/static/js/dashboard.js"></script>
+{% endblock %}

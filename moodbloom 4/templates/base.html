@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>MoodBloom — Mental Health Companion</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Sora:wght@300;400;500;600;700&family=DM+Sans:ital,wght@0,300;0,400;0,500;1,300&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/static/css/main.css" />
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
+</head>
+<body data-theme="light">
+
+  <!-- Floating Background Blobs -->
+  <div class="blob blob-1"></div>
+  <div class="blob blob-2"></div>
+  <div class="blob blob-3"></div>
+
+  <!-- Sidebar Nav -->
+  <nav class="sidebar" id="sidebar">
+    <div class="sidebar-logo">
+      <div class="logo-icon">🌸</div>
+      <span class="logo-text">MoodBloom</span>
+    </div>
+    <ul class="nav-links">
+      <li><a href="/" class="nav-link {% if request.path == '/' %}active{% endif %}">
+        <span class="nav-icon">🏠</span><span>Dashboard</span>
+      </a></li>
+      <li><a href="/diary" class="nav-link {% if request.path == '/diary' %}active{% endif %}">
+        <span class="nav-icon">📝</span><span>Diary</span>
+      </a></li>
+      <li><a href="/questionnaire" class="nav-link {% if request.path == '/questionnaire' %}active{% endif %}">
+        <span class="nav-icon">📋</span><span>Check-in</span>
+      </a></li>
+      <li><a href="/analytics" class="nav-link {% if request.path == '/analytics' %}active{% endif %}">
+        <span class="nav-icon">📈</span><span>Analytics</span>
+      </a></li>
+      <li><a href="/prediction" class="nav-link {% if request.path == '/prediction' %}active{% endif %}">
+        <span class="nav-icon">🔮</span><span>Predictions</span>
+      </a></li>
+    </ul>
+    <div class="sidebar-bottom">
+      <button class="theme-toggle" onclick="toggleTheme()" title="Toggle dark mode">
+        <span id="theme-icon">🌙</span>
+      </button>
+    </div>
+  </nav>
+
+  <!-- Main Content -->
+  <main class="main-content">
+    <header class="top-bar">
+      <div class="greeting">
+        <h1 class="page-title">{% block page_title %}Dashboard{% endblock %}</h1>
+        <p class="page-sub">{% block page_sub %}Your mental wellness overview{% endblock %}</p>
+      </div>
+      <div class="top-bar-right">
+        <div class="date-chip">
+          <span id="current-date"></span>
+        </div>
+        <div class="streak-badge" id="streak-badge">
+          <span>🔥</span><span id="streak-count">0</span><span>day streak</span>
+        </div>
+      </div>
+    </header>
+
+    <div class="content-area">
+      {% block content %}{% endblock %}
+    </div>
+  </main>
+
+  <script src="/static/js/theme.js"></script>
+  <script src="/static/js/main.js"></script>
+  {% block scripts %}{% endblock %}
+</body>
+</html>

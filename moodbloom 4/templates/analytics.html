@@ -1,0 +1,72 @@
+{% extends "base.html" %}
+{% block page_title %}Analytics{% endblock %}
+{% block page_sub %}Deep insights into your emotional patterns{% endblock %}
+
+{% block content %}
+<div class="analytics-grid">
+  <!-- Mood Timeline -->
+  <div class="glass-card chart-card wide">
+    <div class="card-header">
+      <h3 class="card-title">📈 Mood Over Time</h3>
+      <span class="card-badge">Last 30 days</span>
+    </div>
+    <div class="chart-wrap tall">
+      <canvas id="analyticsLineChart"></canvas>
+    </div>
+  </div>
+
+  <!-- Mood Pie -->
+  <div class="glass-card chart-card">
+    <div class="card-header">
+      <h3 class="card-title">🥧 Mood Distribution</h3>
+    </div>
+    <div class="chart-wrap">
+      <canvas id="analyticsPieChart"></canvas>
+    </div>
+    <div class="pie-legend" id="pie-legend"></div>
+  </div>
+
+  <!-- Stress Bar Chart -->
+  <div class="glass-card chart-card">
+    <div class="card-header">
+      <h3 class="card-title">😤 Stress Trend</h3>
+    </div>
+    <div class="chart-wrap">
+      <canvas id="analyticsStressChart"></canvas>
+    </div>
+  </div>
+
+  <!-- Insights Summary -->
+  <div class="glass-card insights-card wide">
+    <div class="card-header">
+      <h3 class="card-title">🔍 Behavioral Insights</h3>
+    </div>
+    <div class="insights-grid" id="insights-grid">
+      <div class="insight-item">
+        <div class="insight-icon">📅</div>
+        <div class="insight-label">Days Tracked</div>
+        <div class="insight-value" id="ins-days">—</div>
+      </div>
+      <div class="insight-item">
+        <div class="insight-icon">😊</div>
+        <div class="insight-label">Best Mood</div>
+        <div class="insight-value" id="ins-best">—</div>
+      </div>
+      <div class="insight-item">
+        <div class="insight-icon">📉</div>
+        <div class="insight-label">Worst Day</div>
+        <div class="insight-value" id="ins-worst">—</div>
+      </div>
+      <div class="insight-item">
+        <div class="insight-icon">📊</div>
+        <div class="insight-label">Avg Confidence</div>
+        <div class="insight-value" id="ins-conf">—</div>
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script src="/static/js/analytics.js"></script>
+{% endblock %}
